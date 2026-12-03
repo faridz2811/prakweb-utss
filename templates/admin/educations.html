@@ -1,0 +1,31 @@
+{% extends 'admin/layout.html' %}
+{% block page_title %}Education{% endblock %}
+{% block content_inner %}
+<form method="POST" action="{{ url_for('admin_educations_add') }}" class="row g-2 mb-4">
+  <div class="col-md-5"><input name="school" class="form-control" placeholder="Sekolah / Universitas *" required></div>
+  <div class="col-md-4"><input name="degree" class="form-control" placeholder="Jurusan / Gelar"></div>
+  <div class="col-md-3"><input name="year" class="form-control" placeholder="Tahun"></div>
+  <div class="col-12"><textarea name="description" class="form-control" rows="2" placeholder="Deskripsi"></textarea></div>
+  <div class="col-12"><button class="btn btn-primary" style="background: var(--cyan); color: var(--bg); border: none;">Tambah</button></div>
+</form>
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+  <thead><tr><th>Sekolah</th><th>Gelar</th><th>Tahun</th><th class="text-end">Aksi</th></tr></thead>
+  <tbody>
+  {% for ed in educations %}
+    <tr>
+      <td>{{ ed.school }}</td><td>{{ ed.degree }}</td><td>{{ ed.year }}</td>
+      <td class="text-end">
+        <a href="{{ url_for('admin_educations_edit', id=ed.id) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+        <form method="POST" action="{{ url_for('admin_educations_delete', id=ed.id) }}" class="d-inline" onsubmit="return confirm('Hapus?')">
+          <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4" class="text-center text-muted">Belum ada data.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'admin/layout.html' %}
+{% block page_title %}Experience{% endblock %}
+{% block content_inner %}
+<form method="POST" action="{{ url_for('admin_experiences_add') }}" class="row g-2 mb-4">
+  <div class="col-md-4"><input name="company" class="form-control" placeholder="Perusahaan *" required></div>
+  <div class="col-md-4"><input name="position" class="form-control" placeholder="Posisi *" required></div>
+  <div class="col-md-2"><input name="start_date" class="form-control" placeholder="Mulai"></div>
+  <div class="col-md-2"><input name="end_date" class="form-control" placeholder="Selesai"></div>
+  <div class="col-12"><textarea name="description" class="form-control" rows="2" placeholder="Deskripsi"></textarea></div>
+  <div class="col-12"><button class="btn btn-primary" style="background: var(--cyan); color: var(--bg); border: none;">Tambah</button></div>
+</form>
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+  <thead><tr><th>Posisi</th><th>Perusahaan</th><th>Periode</th><th class="text-end">Aksi</th></tr></thead>
+  <tbody>
+  {% for e in experiences %}
+    <tr>
+      <td>{{ e.position }}</td><td>{{ e.company }}</td><td>{{ e.start_date }} - {{ e.end_date or 'Now' }}</td>
+      <td class="text-end">
+        <a href="{{ url_for('admin_experiences_edit', id=e.id) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+        <form method="POST" action="{{ url_for('admin_experiences_delete', id=e.id) }}" class="d-inline" onsubmit="return confirm('Hapus?')">
+          <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4" class="text-center text-muted">Belum ada data.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Admin Console{% endblock %}
+
+{% block nav %}
+<nav class="nav-public">
+  <a href="{{ url_for('admin_welcome') }}" class="nav-logo">ADMIN.CONSOLE</a>
+  <div class="nav-links">
+    <a href="{{ url_for('index') }}" target="_blank">View Site <i class="bi bi-box-arrow-up-right"></i></a>
+    <a href="{{ url_for('logout') }}" style="color: #ff5f56;">Logout <i class="bi bi-box-arrow-right"></i></a>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="admin-hub-page">
+  <div class="text-center mb-5">
+    <h2 style="color: #fff; font-family: 'Space Grotesk';">Welcome back,</h2>
+    <!-- NAMA DIAMBIL DARI DATABASE, KALAU KOSONG PAKAI 'ADMIN' -->
+    <h1 class="hero-title" style="font-size: 3rem; margin: 0;">{{ profile.name if profile else 'Admin' }}</h1>
+    <p style="color: var(--cyan); letter-spacing: 2px;">SELECT A MODULE TO MANAGE</p>
+  </div>
+
+  <div class="hub-grid">
+    <a href="{{ url_for('admin_profile') }}" class="hub-card">
+      <div class="hub-icon"><i class="bi bi-person-badge"></i></div>
+      <h3>Profile</h3><p>Edit personal info, stats & photo</p>
+    </a>
+    <a href="{{ url_for('admin_skills') }}" class="hub-card">
+      <div class="hub-icon"><i class="bi bi-cpu"></i></div>
+      <h3>Skills</h3><p>Manage skill list & level</p>
+    </a>
+    <a href="{{ url_for('admin_experiences') }}" class="hub-card">
+      <div class="hub-icon"><i class="bi bi-briefcase"></i></div>
+      <h3>Experience</h3><p>Work history entries</p>
+    </a>
+    <a href="{{ url_for('admin_projects') }}" class="hub-card">
+      <div class="hub-icon"><i class="bi bi-folder2-open"></i></div>
+      <h3>Projects</h3><p>Portfolio project cards</p>
+    </a>
+    <a href="{{ url_for('admin_educations') }}" class="hub-card">
+      <div class="hub-icon"><i class="bi bi-mortarboard"></i></div>
+      <h3>Education</h3><p>Academic background</p>
+    </a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Admin - {{ self.page_title() }}{% endblock %}
+{% block nav %}
+<nav class="nav-public">
+  <a href="{{ url_for('admin_welcome') }}" class="nav-logo" style="font-size: 1.2rem;"><i class="bi bi-arrow-left"></i> Console</a>
+  <div class="nav-links">
+    <a href="{{ url_for('logout') }}" style="color: #ff5f56;">Logout <i class="bi bi-box-arrow-right"></i></a>
+  </div>
+</nav>
+{% endblock %}
+{% block content %}
+<div class="admin-page-wrapper">
+  <div class="admin-glass-card">
+    <div class="mb-4">
+      <h1 class="admin-title" style="font-size: 2.5rem; color: #fff; border-left: 4px solid var(--cyan); padding-left: 1rem;">{% block page_title %}{% endblock %}</h1>
+    </div>
+    <div class="admin-content">
+      {% block content_inner %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

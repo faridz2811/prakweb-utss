@@ -1,0 +1,32 @@
+{% extends 'admin/layout.html' %}
+{% block page_title %}Projects{% endblock %}
+{% block content_inner %}
+<form method="POST" action="{{ url_for('admin_projects_add') }}" class="row g-2 mb-4">
+  <div class="col-md-6"><input name="title" class="form-control" placeholder="Judul proyek *" required></div>
+  <div class="col-md-6"><input name="tech_stack" class="form-control" placeholder="Tech stack"></div>
+  <div class="col-md-6"><input name="url" class="form-control" placeholder="URL demo / github"></div>
+  <div class="col-md-6"><input name="image_url" class="form-control" placeholder="URL gambar"></div>
+  <div class="col-12"><textarea name="description" class="form-control" rows="2" placeholder="Deskripsi"></textarea></div>
+  <div class="col-12"><button class="btn btn-primary" style="background: var(--cyan); color: var(--bg); border: none;">Tambah</button></div>
+</form>
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+  <thead><tr><th>Judul</th><th>Tech</th><th class="text-end">Aksi</th></tr></thead>
+  <tbody>
+  {% for p in projects %}
+    <tr>
+      <td>{{ p.title }}</td><td>{{ p.tech_stack }}</td>
+      <td class="text-end">
+        <a href="{{ url_for('admin_projects_edit', id=p.id) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+        <form method="POST" action="{{ url_for('admin_projects_delete', id=p.id) }}" class="d-inline" onsubmit="return confirm('Hapus?')">
+          <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="3" class="text-center text-muted">Belum ada data.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

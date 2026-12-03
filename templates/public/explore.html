@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Explore - Faridz Hafis Azzamani{% endblock %}
+
+{% block nav %}
+<nav class="nav-public">
+  <a href="{{ url_for('index') }}" class="nav-logo" style="font-size: 1.2rem;"><i class="bi bi-arrow-left"></i> Back</a>
+  <div class="nav-links">
+    <a href="{{ url_for('login') }}"><i class="bi bi-lock-fill"></i> Admin Login</a>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="explore-page">
+  <div class="explore-header reveal">
+    <h1>My <span>Portfolio</span></h1>
+    <p>Kumpulan proyek, pengalaman, dan keahlian saya.</p>
+  </div>
+
+  <div class="bento-grid">
+    <div class="bento-card span-8 reveal">
+      <h2 class="bento-title"><i class="bi bi-folder2-open"></i> Selected Projects</h2>
+      {% for p in projects %}
+      <div class="project-item">
+        <h3>{{ p.title }}</h3>
+        <small>{{ p.tech_stack }}</small>
+        <p style="color: var(--text-dim); margin: 0.5rem 0;">{{ p.description }}</p>
+        {% if p.url %}<a href="{{ p.url }}" target="_blank" style="color: var(--cyan); text-decoration: none; font-size: 0.9rem;">View Project <i class="bi bi-arrow-up-right"></i></a>{% endif %}
+      </div>
+      {% else %}
+      <p style="color: var(--text-dim);">Belum ada proyek.</p>
+      {% endfor %}
+    </div>
+
+    <div class="bento-card span-4 reveal">
+      <h2 class="bento-title"><i class="bi bi-cpu"></i> Skills</h2>
+      <div class="skill-list">
+        {% for s in skills %}
+        <span class="skill-pill">{{ s.name }}</span>
+        {% else %}
+        <p style="color: var(--text-dim);">Belum ada skill.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="bento-card span-6 reveal">
+      <h2 class="bento-title"><i class="bi bi-mortarboard"></i> Education</h2>
+      {% for ed in educations %}
+      <div class="edu-box">
+        <h4>{{ ed.school }}</h4>
+        <p>{{ ed.degree }} | {{ ed.year }}</p>
+      </div>
+      {% else %}
+      <p style="color: var(--text-dim);">Belum ada data.</p>
+      {% endfor %}
+    </div>
+
+    <div class="bento-card span-6 reveal">
+      <h2 class="bento-title"><i class="bi bi-briefcase"></i> Experience</h2>
+      {% for e in experiences %}
+      <div class="exp-box">
+        <h4>{{ e.position }}</h4>
+        <span class="company">{{ e.company }}</span> <br>
+        <span class="year">{{ e.start_date }} - {{ e.end_date or 'Now' }}</span>
+      </div>
+      {% else %}
+      <p style="color: var(--text-dim);">Belum ada pengalaman.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p><i class="bi bi-envelope"></i> {{ profile.email if profile else '-' }} &nbsp; | &nbsp; <i class="bi bi-geo-alt"></i> {{ profile.location if profile else '-' }}</p>
+  <p style="margin-top: 0.5rem;">© {{ profile.name if profile else 'Faridz Hafis Azzamani' }} - Made with Flask</p>
+</footer>
+{% endblock %}

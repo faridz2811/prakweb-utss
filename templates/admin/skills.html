@@ -1,0 +1,29 @@
+{% extends 'admin/layout.html' %}
+{% block page_title %}Skills{% endblock %}
+{% block content_inner %}
+<form method="POST" action="{{ url_for('admin_skills_add') }}" class="row g-2 mb-4">
+  <div class="col-md-5"><input name="name" class="form-control" placeholder="Nama skill" required></div>
+  <div class="col-md-3"><input name="level" type="number" min="0" max="100" value="50" class="form-control" required></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100" style="background: var(--cyan); color: var(--bg); border: none;">Tambah</button></div>
+</form>
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+  <thead><tr><th>Nama</th><th>Level</th><th class="text-end">Aksi</th></tr></thead>
+  <tbody>
+  {% for s in skills %}
+    <tr>
+      <td>{{ s.name }}</td><td>{{ s.level }}%</td>
+      <td class="text-end">
+        <a href="{{ url_for('admin_skills_edit', id=s.id) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+        <form method="POST" action="{{ url_for('admin_skills_delete', id=s.id) }}" class="d-inline" onsubmit="return confirm('Hapus?')">
+          <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="3" class="text-center text-muted">Belum ada data.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

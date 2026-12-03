@@ -1,0 +1,15 @@
+{% extends 'admin/layout.html' %}
+{% block page_title %}Edit Experience{% endblock %}
+{% block content_inner %}
+<form method="POST" class="row g-3">
+  <div class="col-md-6"><label class="form-label">Perusahaan *</label><input name="company" class="form-control" value="{{ exp.company }}" required></div>
+  <div class="col-md-6"><label class="form-label">Posisi *</label><input name="position" class="form-control" value="{{ exp.position }}" required></div>
+  <div class="col-md-6"><label class="form-label">Mulai</label><input name="start_date" class="form-control" value="{{ exp.start_date or '' }}"></div>
+  <div class="col-md-6"><label class="form-label">Selesai</label><input name="end_date" class="form-control" value="{{ exp.end_date or '' }}"></div>
+  <div class="col-12"><label class="form-label">Deskripsi</label><textarea name="description" rows="3" class="form-control">{{ exp.description or '' }}</textarea></div>
+  <div class="col-12">
+    <button class="btn btn-primary" style="background: var(--cyan); color: var(--bg); border: none;">Simpan</button>
+    <a href="{{ url_for('admin_experiences') }}" class="btn btn-outline-light ms-2">Batal</a>
+  </div>
+</form>
+{% endblock %}

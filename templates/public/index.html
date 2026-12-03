@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Faridz Hafiz Azzamani - Portfolio{% endblock %}
+
+{% block nav %}
+<nav class="nav-public">
+  <a href="/" class="nav-logo"><i class="bi bi-code-slash"></i> FARIDZ.DEV</a>
+  <div class="nav-links">
+    <a href="{{ url_for('explore') }}">Explore</a>
+    <a href="{{ url_for('login') }}">Admin</a>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<section class="hero-split">
+  <div class="hero-content">
+    <p class="hero-subtitle">Hello World, I am</p>
+    <h1 class="hero-title">Faridz Hafiz <span>Azzamani</span></h1>
+    <h2 style="color: var(--text-dim); font-size: 1.5rem; font-weight: 400; margin-bottom: 1.5rem;">Full-Stack Web Developer</h2>
+    <p class="hero-desc">Mahasiswa Informatika yang berfokus pada pengembangan web modern, keamanan siber, dan pengalaman pengguna yang luar biasa.</p>
+    
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <a href="{{ url_for('explore') }}" class="btn-cyan btn-solid"><i class="bi bi-grid-fill"></i> View My Work</a>
+      <button type="button" class="btn-cyan" data-bs-toggle="modal" data-bs-target="#contactModal"><i class="bi bi-envelope"></i> Contact Me</button>
+    </div>
+  </div>
+
+  <div class="hero-image-container">
+    <div class="hero-image-frame">
+      <!-- Pastikan foto ada di static/img/foto-saya.jpg -->
+      <img src="/static/img/foto-saya.jpg" alt="Faridz Hafiz Azzamani">
+    </div>
+  </div>
+</section>
+
+<!-- MODAL CONTACT -->
+<div class="modal fade" id="contactModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background: var(--bg-card); border: 1px solid var(--cyan); border-radius: 12px;">
+      <div class="modal-header" style="border-bottom: 1px solid var(--border);">
+        <h5 class="modal-title" style="color: var(--cyan); font-family: 'Space Grotesk';">GET IN TOUCH</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" style="color: var(--text); padding: 2rem;">
+        <p><i class="bi bi-envelope-fill" style="color: var(--cyan); margin-right: 10px;"></i> {{ profile.email if profile else '-' }}</p>
+        <p><i class="bi bi-telephone-fill" style="color: var(--cyan); margin-right: 10px;"></i> {{ profile.phone if profile else '-' }}</p>
+        <p><i class="bi bi-geo-alt-fill" style="color: var(--cyan); margin-right: 10px;"></i> {{ profile.location if profile else '-' }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

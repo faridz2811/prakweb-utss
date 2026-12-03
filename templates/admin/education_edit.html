@@ -1,0 +1,14 @@
+{% extends 'admin/layout.html' %}
+{% block page_title %}Edit Education{% endblock %}
+{% block content_inner %}
+<form method="POST" class="row g-3">
+  <div class="col-md-6"><label class="form-label">Sekolah *</label><input name="school" class="form-control" value="{{ edu.school }}" required></div>
+  <div class="col-md-6"><label class="form-label">Gelar / Jurusan</label><input name="degree" class="form-control" value="{{ edu.degree or '' }}"></div>
+  <div class="col-md-6"><label class="form-label">Tahun</label><input name="year" class="form-control" value="{{ edu.year or '' }}"></div>
+  <div class="col-12"><label class="form-label">Deskripsi</label><textarea name="description" rows="3" class="form-control">{{ edu.description or '' }}</textarea></div>
+  <div class="col-12">
+    <button class="btn btn-primary" style="background: var(--cyan); color: var(--bg); border: none;">Simpan</button>
+    <a href="{{ url_for('admin_educations') }}" class="btn btn-outline-light ms-2">Batal</a>
+  </div>
+</form>
+{% endblock %}
